@@ -58,56 +58,8 @@ html.embed body{background:transparent;min-height:0}html.embed header,html.embed
  </div>
 </main>
 <script>
-/* =====================================================================
-   EDIT HERE — الأسئلة والنصوص كلها في الجزء ده (انجليزي وعربي)
-   - type: "single" (اختيار واحد) | "multi" (أكتر من اختيار) | "groups" (أكتر من سؤال في خطوة) | "contact" (بيانات التواصل)
-   - v   = القيمة اللي بتتسجل في الـ CRM (بالإنجليزي)
-   - en/ar = النص اللي بيظهر | sEn/sAr = سطر فرعي (اختياري)
-   لو غيّرت أو زودت سؤال، كل حاجة بتتحدث لوحدها.
-   ===================================================================== */
-var SURVEY = {
-  title:   {en:"Tell us what to build.", ar:"قولنا نبني إيه."},
-  intro:   {en:"A few quick questions about your website or landing page. We reply with a plan within the hour.", ar:"كام سؤال سريع عن موقعك أو صفحة الهبوط. بنرد عليك بخطة خلال ساعة."},
-  label:   {en:"Project brief", ar:"بريف المشروع"},
-  buttons: {next:{en:"Continue",ar:"كمل"}, back:{en:"Back",ar:"رجوع"}, send:{en:"Send my brief",ar:"ابعت البريف"}},
-  thanks:  {title:{en:"Brief received!",ar:"وصلنا البريف!"}, text:{en:"We will get back to you within the hour.",ar:"هنرد عليك خلال ساعة."}, link:{en:"Back to Elite Tech",ar:"ارجع لموقع إليت تك"}},
-  errorMsg:{en:"Something went wrong, please try again.", ar:"حصلت مشكلة، جرب تاني."},
-  steps: [
-   {id:"type", short:"Type", type:"single", q:{en:"What are you building?",ar:"إيه اللي عايز تبنيه؟"}, s:{en:"Pick the closest match.",ar:"اختار الأقرب ليك."}, opts:[
-     {v:"Landing page",   en:"Landing page",   ar:"صفحة هبوط",     sEn:"One page that sells one thing", sAr:"صفحة واحدة تبيع حاجة واحدة"},
-     {v:"Company website",en:"Company website",ar:"موقع شركة",     sEn:"Several pages that tell your story", sAr:"كذا صفحة تحكي قصتك"},
-     {v:"Online store",   en:"Online store",   ar:"متجر إلكتروني", sEn:"Products, cart and payments", sAr:"منتجات وسلة ودفع"},
-     {v:"Web app / portal",en:"Web app / portal",ar:"تطبيق ويب",   sEn:"Logins, dashboards, workflows", sAr:"تسجيل دخول ولوحات تحكم"}]},
-   {id:"goal", short:"Goal", type:"single", q:{en:"What should it achieve?",ar:"عايزه يحقق إيه؟"}, s:{en:"The main goal decides the design.",ar:"الهدف الأساسي هو اللي بيحدد التصميم."}, opts:[
-     {v:"Get more leads", en:"Get more leads", ar:"عملاء جداد",  sEn:"Forms, calls, enquiries", sAr:"نماذج ومكالمات واستفسارات"},
-     {v:"Sell online",    en:"Sell online",    ar:"بيع أونلاين", sEn:"Orders straight from the site", sAr:"طلبات مباشرة من الموقع"},
-     {v:"Look credible",  en:"Look credible",  ar:"مظهر موثوق",  sEn:"Present the brand properly", sAr:"تقديم البراند بشكل محترم"},
-     {v:"Launch a product",en:"Launch a product",ar:"إطلاق منتج",sEn:"Announce and collect sign-ups", sAr:"إعلان وتجميع تسجيلات"}]},
-   {id:"features", short:"Needs", type:"multi", q:{en:"What does it need?",ar:"محتاج إيه فيه؟"}, s:{en:"Select everything that applies.",ar:"اختار كل اللي يناسب."}, opts:[
-     {v:"Arabic + English",en:"Arabic + English",ar:"عربي + إنجليزي",sEn:"Both languages, RTL done right", sAr:"لغتين وRTL مظبوط"},
-     {v:"Contact / lead form",en:"Contact / lead form",ar:"نموذج تواصل",sEn:"Straight to your CRM", sAr:"يوصل للـ CRM مباشرة"},
-     {v:"Blog / content", en:"Blog / content", ar:"مدونة ومحتوى", sEn:"Articles you can edit", sAr:"مقالات تقدر تعدلها"},
-     {v:"Booking / payments",en:"Booking / payments",ar:"حجز ودفع",sEn:"Take bookings or payments", sAr:"حجوزات أو مدفوعات"},
-     {v:"Animations",     en:"Animations",     ar:"حركات وأنيميشن",sEn:"Premium feel, smooth motion", sAr:"إحساس بريميوم وحركة ناعمة"},
-     {v:"Analytics / SEO",en:"Analytics / SEO",ar:"تحليلات وSEO",  sEn:"Be found, measure results", sAr:"يتلاقى وتقيس النتايج"}]},
-   {id:"style", short:"Style", type:"single", q:{en:"Which look feels right?",ar:"أنهي ستايل أقرب ليك؟"}, s:{en:"We design around this.",ar:"هنصمم على أساسه."}, opts:[
-     {v:"Minimal & bright",en:"Minimal & bright",ar:"هادي وفاتح",sEn:"Clean, lots of white space", sAr:"نضيف ومساحات بيضا"},
-     {v:"Dark & premium", en:"Dark & premium", ar:"غامق وفخم",  sEn:"Bold, high contrast", sAr:"قوي وتباين عالي"},
-     {v:"Colourful & friendly",en:"Colourful & friendly",ar:"ألوان ودود",sEn:"Playful, approachable", sAr:"مرح وقريب"},
-     {v:"Not sure yet",   en:"Not sure yet",   ar:"لسه مش متأكد",sEn:"We will suggest directions", sAr:"هنقترح اتجاهات"}]},
-   {id:"scope", type:"groups", q:{en:"Budget and timing",ar:"الميزانية والوقت"}, s:{en:"Rough is fine, it just helps us scope.",ar:"تقريبي كفاية، بيساعدنا نحدد النطاق."}, groups:[
-     {id:"budget", short:"Budget", label:{en:"Budget",ar:"الميزانية"}, opts:[
-       {v:"Under 20k EGP",en:"Under 20k",ar:"أقل من 20 ألف"},{v:"20k–60k EGP",en:"20k–60k",ar:"20–60 ألف"},{v:"60k+ EGP",en:"60k+",ar:"أكتر من 60 ألف"},{v:"Need advice",en:"Need advice",ar:"محتاج مشورة"}]},
-     {id:"timeline", short:"Timeline", label:{en:"When do you need it?",ar:"محتاجه إمتى؟"}, opts:[
-       {v:"ASAP",en:"ASAP",ar:"أسرع ما يمكن"},{v:"Within a month",en:"Within a month",ar:"خلال شهر"},{v:"1–3 months",en:"1–3 months",ar:"1–3 شهور"},{v:"Flexible",en:"Flexible",ar:"مرن"}]}]},
-   {id:"contact", type:"contact", q:{en:"Where should we reach you?",ar:"نوصلك إزاي؟"}, s:{en:"Last step. We reply within the hour.",ar:"آخر خطوة. بنرد خلال ساعة."}, fields:[
-     {id:"name",    en:"Your name",       ar:"اسمك",            req:true},
-     {id:"company", en:"Company",         ar:"الشركة"},
-     {id:"email",   en:"Email",           ar:"الإيميل",          req:true, kind:"email"},
-     {id:"phone",   en:"Phone / WhatsApp",ar:"موبايل / واتساب",  req:true, kind:"tel"}],
-    notes:{en:"Anything else we should know? (optional)",ar:"أي حاجة تانية؟ (اختياري)"}}
-  ]
-};
+/* Default survey. The live version is edited from the CRM (Survey editor) and loaded from the survey_config table. */
+var SURVEY = {"title": {"en": "Tell us what to build.", "ar": "قولنا نبني إيه."}, "intro": {"en": "A few quick questions about your website or IT needs. We reply with a plan within the hour.", "ar": "كام سؤال سريع عن موقعك أو احتياجك في الـ IT. بنرد عليك بخطة خلال ساعة."}, "label": {"en": "Project brief", "ar": "بريف المشروع"}, "buttons": {"next": {"en": "Continue", "ar": "كمل"}, "back": {"en": "Back", "ar": "رجوع"}, "send": {"en": "Send my brief", "ar": "ابعت البريف"}}, "thanks": {"title": {"en": "Brief received!", "ar": "وصلنا البريف!"}, "text": {"en": "We will get back to you within the hour.", "ar": "هنرد عليك خلال ساعة."}, "link": {"en": "Back to Elite Tech", "ar": "ارجع لموقع إليت تك"}}, "errorMsg": {"en": "Something went wrong, please try again.", "ar": "حصلت مشكلة، جرب تاني."}, "steps": [{"id": "service", "type": "single", "short": "Need", "q": {"en": "What do you need?", "ar": "محتاج إيه؟"}, "s": {"en": "This decides the next questions.", "ar": "ده اللي بيحدد باقي الأسئلة."}, "opts": [{"k": "web", "v": "Website / landing page", "en": "Website / landing page", "ar": "موقع / صفحة هبوط", "sEn": "Design and build", "sAr": "تصميم وتنفيذ"}, {"k": "it", "v": "IT services", "en": "IT services", "ar": "خدمات IT", "sEn": "Support, security, cloud", "sAr": "دعم وأمان وسحابة"}, {"k": "both", "v": "Both", "en": "Both", "ar": "الاتنين", "sEn": "Website and IT together", "sAr": "موقع وIT مع بعض"}]}, {"id": "type", "type": "single", "q": {"en": "What are you building?", "ar": "إيه اللي عايز تبنيه؟"}, "s": {"en": "Pick the closest match.", "ar": "اختار الأقرب ليك."}, "opts": [{"v": "Landing page", "en": "Landing page", "ar": "صفحة هبوط", "sEn": "One page that sells one thing", "sAr": "صفحة واحدة تبيع حاجة واحدة", "k": "type_landingpage"}, {"v": "Company website", "en": "Company website", "ar": "موقع شركة", "sEn": "Several pages that tell your story", "sAr": "كذا صفحة تحكي قصتك", "k": "type_companywebsite"}, {"v": "Online store", "en": "Online store", "ar": "متجر إلكتروني", "sEn": "Products, cart and payments", "sAr": "منتجات وسلة ودفع", "k": "type_onlinestore"}, {"v": "Web app / portal", "en": "Web app / portal", "ar": "تطبيق ويب", "sEn": "Logins, dashboards, workflows", "sAr": "تسجيل دخول ولوحات تحكم", "k": "type_webappportal"}], "short": "Type", "showIf": {"q": "service", "any": ["web", "both"]}}, {"id": "goal", "type": "single", "q": {"en": "What should it achieve?", "ar": "عايزه يحقق إيه؟"}, "s": {"en": "The main goal decides the design.", "ar": "الهدف الأساسي هو اللي بيحدد التصميم."}, "opts": [{"v": "Get more leads", "en": "Get more leads", "ar": "عملاء جداد", "sEn": "Forms, calls, enquiries", "sAr": "نماذج ومكالمات واستفسارات", "k": "goal_getmoreleads"}, {"v": "Sell online", "en": "Sell online", "ar": "بيع أونلاين", "sEn": "Orders straight from the site", "sAr": "طلبات مباشرة من الموقع", "k": "goal_sellonline"}, {"v": "Look credible", "en": "Look credible", "ar": "مظهر موثوق", "sEn": "Present the brand properly", "sAr": "تقديم البراند بشكل محترم", "k": "goal_lookcredible"}, {"v": "Launch a product", "en": "Launch a product", "ar": "إطلاق منتج", "sEn": "Announce and collect sign-ups", "sAr": "إعلان وتجميع تسجيلات", "k": "goal_launchaproduct"}], "short": "Goal", "showIf": {"q": "service", "any": ["web", "both"]}}, {"id": "features", "type": "multi", "q": {"en": "What does it need?", "ar": "محتاج إيه فيه؟"}, "s": {"en": "Select everything that applies.", "ar": "اختار كل اللي يناسب."}, "opts": [{"v": "Arabic + English", "en": "Arabic + English", "ar": "عربي + إنجليزي", "sEn": "Both languages, RTL done right", "sAr": "لغتين وRTL مظبوط", "k": "features_arabicenglish"}, {"v": "Contact / lead form", "en": "Contact / lead form", "ar": "نموذج تواصل", "sEn": "Straight to your CRM", "sAr": "يوصل للـ CRM مباشرة", "k": "features_contactleadfor"}, {"v": "Blog / content", "en": "Blog / content", "ar": "مدونة ومحتوى", "sEn": "Articles you can edit", "sAr": "مقالات تقدر تعدلها", "k": "features_blogcontent"}, {"v": "Booking / payments", "en": "Booking / payments", "ar": "حجز ودفع", "sEn": "Take bookings or payments", "sAr": "حجوزات أو مدفوعات", "k": "features_bookingpayment"}, {"v": "Animations", "en": "Animations", "ar": "حركات وأنيميشن", "sEn": "Premium feel, smooth motion", "sAr": "إحساس بريميوم وحركة ناعمة", "k": "features_animations"}, {"v": "Analytics / SEO", "en": "Analytics / SEO", "ar": "تحليلات وSEO", "sEn": "Be found, measure results", "sAr": "يتلاقى وتقيس النتايج", "k": "features_analyticsseo"}], "short": "Needs", "showIf": {"q": "service", "any": ["web", "both"]}}, {"id": "style", "type": "single", "q": {"en": "Which look feels right?", "ar": "أنهي ستايل أقرب ليك؟"}, "s": {"en": "We design around this.", "ar": "هنصمم على أساسه."}, "opts": [{"v": "Minimal & bright", "en": "Minimal & bright", "ar": "هادي وفاتح", "sEn": "Clean, lots of white space", "sAr": "نضيف ومساحات بيضا", "k": "style_minimalbright"}, {"v": "Dark & premium", "en": "Dark & premium", "ar": "غامق وفخم", "sEn": "Bold, high contrast", "sAr": "قوي وتباين عالي", "k": "style_darkpremium"}, {"v": "Colourful & friendly", "en": "Colourful & friendly", "ar": "ألوان ودود", "sEn": "Playful, approachable", "sAr": "مرح وقريب", "k": "style_colourfulfrien"}, {"v": "Not sure yet", "en": "Not sure yet", "ar": "لسه مش متأكد", "sEn": "We will suggest directions", "sAr": "هنقترح اتجاهات", "k": "style_notsureyet"}], "short": "Style", "showIf": {"q": "service", "any": ["web", "both"]}}, {"id": "itsvc", "type": "single", "short": "IT service", "showIf": {"q": "service", "any": ["it", "both"]}, "q": {"en": "Which IT service?", "ar": "أنهي خدمة IT؟"}, "s": {"en": "Pick the closest match.", "ar": "اختار الأقرب ليك."}, "opts": [{"k": "managed", "v": "Managed IT & helpdesk", "en": "Managed IT & helpdesk", "ar": "إدارة IT ودعم فني", "sEn": "We run your IT day to day", "sAr": "بندير الـ IT بتاعك يوميًا", "svc": 0}, {"k": "security", "v": "Cybersecurity", "en": "Cybersecurity", "ar": "الأمن السيبراني", "sEn": "Protect people, devices, data", "sAr": "حماية الناس والأجهزة والبيانات", "svc": 1}, {"k": "cloud", "v": "Cloud migration", "en": "Cloud migration", "ar": "الانتقال للسحابة", "sEn": "Move off old servers", "sAr": "نقل من السيرفرات القديمة", "svc": 2}, {"k": "m365", "v": "Microsoft 365", "en": "Microsoft 365", "ar": "مايكروسوفت 365", "sEn": "Email, Teams, licences", "sAr": "إيميل وTeams وتراخيص", "svc": 3}, {"k": "notsure", "v": "Not sure yet", "en": "Not sure yet", "ar": "لسه مش متأكد", "sEn": "We will assess", "sAr": "هنقيّم الوضع"}]}, {"id": "sec", "type": "single", "short": "Security concern", "showIf": {"q": "itsvc", "any": ["security"]}, "q": {"en": "What worries you most?", "ar": "إيه أكتر حاجة قلقاك؟"}, "s": {"en": "We start with the biggest risk.", "ar": "هنبدأ بأكبر خطر."}, "opts": [{"k": "phish", "v": "Phishing & email attacks", "en": "Phishing & email attacks", "ar": "تصيّد وهجمات إيميل", "sEn": "", "sAr": ""}, {"k": "ransom", "v": "Ransomware & backups", "en": "Ransomware & backups", "ar": "فدية ونسخ احتياطي", "sEn": "", "sAr": ""}, {"k": "comp", "v": "Compliance & audits", "en": "Compliance & audits", "ar": "امتثال ومراجعات", "sEn": "", "sAr": ""}, {"k": "unk", "v": "Not sure", "en": "Not sure", "ar": "مش متأكد", "sEn": "", "sAr": ""}]}, {"id": "cloudfrom", "type": "single", "short": "Moving from", "showIf": {"q": "itsvc", "any": ["cloud"]}, "q": {"en": "Where are you moving from?", "ar": "هتنقل من فين؟"}, "s": {"en": "Your current setup.", "ar": "الوضع الحالي."}, "opts": [{"k": "onprem", "v": "On-site servers", "en": "On-site servers", "ar": "سيرفرات في المكتب", "sEn": "", "sAr": ""}, {"k": "othercloud", "v": "Another cloud", "en": "Another cloud", "ar": "سحابة تانية", "sEn": "", "sAr": ""}, {"k": "gws", "v": "Google Workspace", "en": "Google Workspace", "ar": "جوجل ووركسبيس", "sEn": "", "sAr": ""}, {"k": "unk", "v": "Not sure", "en": "Not sure", "ar": "مش متأكد", "sEn": "", "sAr": ""}]}, {"id": "m365need", "type": "single", "short": "Microsoft 365 need", "showIf": {"q": "itsvc", "any": ["m365"]}, "q": {"en": "What do you need from Microsoft 365?", "ar": "محتاج إيه من مايكروسوفت 365؟"}, "s": {"en": "The main thing first.", "ar": "الأهم الأول."}, "opts": [{"k": "mail", "v": "Email migration", "en": "Email migration", "ar": "نقل الإيميلات", "sEn": "", "sAr": ""}, {"k": "teams", "v": "Teams & collaboration", "en": "Teams & collaboration", "ar": "Teams وتعاون", "sEn": "", "sAr": ""}, {"k": "lic", "v": "Licences & security", "en": "Licences & security", "ar": "تراخيص وأمان", "sEn": "", "sAr": ""}, {"k": "unk", "v": "Not sure", "en": "Not sure", "ar": "مش متأكد", "sEn": "", "sAr": ""}]}, {"id": "users", "type": "single", "short": "Team size", "showIf": {"q": "service", "any": ["it", "both"]}, "q": {"en": "How many people use your systems?", "ar": "كام شخص بيستخدموا السيستم؟"}, "s": {"en": "Rough is fine.", "ar": "تقريبي كفاية."}, "opts": [{"k": "u1", "v": "1–10", "en": "1–10", "ar": "1–10", "sEn": "", "sAr": ""}, {"k": "u2", "v": "11–50", "en": "11–50", "ar": "11–50", "sEn": "", "sAr": ""}, {"k": "u3", "v": "51–200", "en": "51–200", "ar": "51–200", "sEn": "", "sAr": ""}, {"k": "u4", "v": "200+", "en": "200+", "ar": "أكتر من 200", "sEn": "", "sAr": ""}]}, {"id": "setup", "type": "multi", "short": "Current setup", "showIf": {"q": "service", "any": ["it", "both"]}, "q": {"en": "What do you have today?", "ar": "عندك إيه دلوقتي؟"}, "s": {"en": "Select everything that applies.", "ar": "اختار كل اللي يناسب."}, "opts": [{"k": "srv", "v": "On-site servers", "en": "On-site servers", "ar": "سيرفرات في المكتب", "sEn": "", "sAr": ""}, {"k": "net", "v": "Office network & Wi-Fi", "en": "Office network & Wi-Fi", "ar": "شبكة وواي فاي", "sEn": "", "sAr": ""}, {"k": "cloud", "v": "Cloud services", "en": "Cloud services", "ar": "خدمات سحابية", "sEn": "", "sAr": ""}, {"k": "pcs", "v": "Laptops & desktops", "en": "Laptops & desktops", "ar": "لابتوبات وكمبيوترات", "sEn": "", "sAr": ""}, {"k": "none", "v": "No IT support yet", "en": "No IT support yet", "ar": "مفيش دعم IT حاليًا", "sEn": "", "sAr": ""}]}, {"id": "budget", "type": "text", "short": "Budget", "req": true, "q": {"en": "What budget do you have in mind?", "ar": "إيه الميزانية اللي في دماغك؟"}, "s": {"en": "Write your own number or range. Rough is fine.", "ar": "اكتب رقمك أو نطاق. التقريبي كفاية."}, "ph": {"en": "e.g. 30,000 EGP", "ar": "مثلًا 30,000 جنيه"}}, {"id": "timeline", "type": "single", "short": "Timeline", "q": {"en": "When do you need it?", "ar": "محتاجه إمتى؟"}, "s": {"en": "Rough is fine, it just helps us plan.", "ar": "تقريبي كفاية، بيساعدنا نخطط."}, "opts": [{"v": "ASAP", "en": "ASAP", "ar": "أسرع ما يمكن", "k": "tl_asap"}, {"v": "Within a month", "en": "Within a month", "ar": "خلال شهر", "k": "tl_withinamonth"}, {"v": "1–3 months", "en": "1–3 months", "ar": "1–3 شهور", "k": "tl_13months"}, {"v": "Flexible", "en": "Flexible", "ar": "مرن", "k": "tl_flexible"}]}, {"id": "contact", "type": "contact", "q": {"en": "Where should we reach you?", "ar": "نوصلك إزاي؟"}, "s": {"en": "Last step. We reply within the hour.", "ar": "آخر خطوة. بنرد خلال ساعة."}, "fields": [{"id": "name", "en": "Your name", "ar": "اسمك", "req": true}, {"id": "company", "en": "Company", "ar": "الشركة"}, {"id": "email", "en": "Email", "ar": "الإيميل", "req": true, "kind": "email"}, {"id": "phone", "en": "Phone / WhatsApp", "ar": "موبايل / واتساب", "req": true, "kind": "tel"}], "notes": {"en": "Anything else we should know? (optional)", "ar": "أي حاجة تانية؟ (اختياري)"}}]};
 /* ===================== لا تعدّل تحت هذا الخط إلا لو محتاج ===================== */
 var ENDPOINT="https://aaqlaefdekoyzsyvcfzt.supabase.co/rest/v1/rpc/capture_lead",KEY="sb_publishable_YXGaSN_e6NqY42FwoiQYlg_DIxaK0pL";
 var Q=new URLSearchParams(location.search),EMBED=Q.get("embed")==="1";
@@ -115,23 +67,32 @@ var L=(Q.get("lang")||(function(){try{return EMBED?parent.document.documentEleme
 if(EMBED){document.documentElement.classList.add("embed")}
 var $=function(i){return document.getElementById(i)};
 function t(o){return o[L]}
+function K(o){return o.k||o.v}
+function stepById(id){for(var i=0;i<SURVEY.steps.length;i++)if(SURVEY.steps[i].id===id)return SURVEY.steps[i]}
+function show(s,d){d=d||0;if(!s.showIf||!s.showIf.q)return true;if(d>12)return false;var p=stepById(s.showIf.q);if(!p||!show(p,d+1))return false;var a=data[s.showIf.q]||[];return (s.showIf.any||[]).some(function(k){return a.indexOf(k)>-1})}
+function vis(){return SURVEY.steps.filter(function(s){return show(s)})}
+function V(){return vis()}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function optHtml(name,multi,opts){return '<div class="opts" data-name="'+name+'" data-multi="'+(multi?1:0)+'">'+opts.map(function(o){
-  var on=(data[name]||[]).indexOf(o.v)>-1;return '<button type="button" class="opt'+(on?' on':'')+'" data-v="'+esc(o.v)+'"><b>'+esc(t(o))+'</b>'+(o.sEn?'<small>'+esc(L==="ar"?o.sAr:o.sEn)+'</small>':'')+'<i></i></button>'}).join('')+'</div>'}
+  var on=(data[name]||[]).indexOf(K(o))>-1;return '<button type="button" class="opt'+(on?' on':'')+'" data-v="'+esc(K(o))+'"><b>'+esc(t(o))+'</b>'+(o.sEn?'<small>'+esc(L==="ar"?o.sAr:o.sEn)+'</small>':'')+'<i></i></button>'}).join('')+'</div>'}
 function render(){
   var d=document.documentElement;d.lang=L;d.dir=L==="ar"?"rtl":"ltr";
   $("h1").textContent=t(SURVEY.title);$("hp").textContent=t(SURVEY.intro);$("tl").textContent=t(SURVEY.label);$("lang").textContent=L==="ar"?"EN":"AR";
   $("back").textContent=t(SURVEY.buttons.back);$("next").textContent=t(cur===N-1?SURVEY.buttons.send:SURVEY.buttons.next);
+  var VS=V();N=VS.length;if(cur>=N)cur=N-1;
+  $("back").textContent=t(SURVEY.buttons.back);$("next").textContent=t(cur===N-1?SURVEY.buttons.send:SURVEY.buttons.next);
   $("cnt").textContent=(cur+1)+" / "+N;$("bar").style.width=((cur+1)/N*100)+"%";$("back").hidden=cur===0;
-  var s=SURVEY.steps[cur],h='<div class="step"><h2>'+esc(t(s.q))+'</h2><p>'+esc(t(s.s))+'</p>';
+  var s=VS[cur],h='<div class="step"><h2>'+esc(t(s.q))+'</h2><p>'+esc(t(s.s))+'</p>';
   if(s.type==="single"||s.type==="multi")h+=optHtml(s.id,s.type==="multi",s.opts);
+  if(s.type==="text")h+='<label class="f"><input name="'+s.id+'" type="text" maxlength="160" placeholder="'+esc(s.ph?t(s.ph):"")+'" value="'+esc(data[s.id]||"")+'"></label>';
   if(s.type==="groups")s.groups.forEach(function(g){h+='<div class="lbl">'+esc(t(g.label))+'</div>'+optHtml(g.id,false,g.opts)});
   if(s.type==="contact"){h+='<div class="grid">'+s.fields.map(function(f){return '<label class="f"><span>'+esc(t(f))+(f.req?' *':'')+'</span><input name="'+f.id+'" type="'+(f.kind||"text")+'" value="'+esc(data[f.id]||"")+'" autocomplete="'+(f.id==="phone"?"tel":f.id)+'"></label>'}).join('')+'</div>'+
    '<label class="f"><span>'+esc(t(s.notes))+'</span><textarea name="notes" rows="3">'+esc(data.notes||"")+'</textarea></label><input class="hp" name="hp" tabindex="-1" autocomplete="off">'}
   $("body").innerHTML=h+'</div>';ok();
 }
-function ok(){var s=SURVEY.steps[cur],g=true;
+function ok(){var s=V()[cur],g=true;
   if(s.type==="contact"){s.fields.forEach(function(f){if(!f.req)return;var v=(data[f.id]||"").trim();if(f.kind==="email"?!/^\S+@\S+\.\S+$/.test(v):v.length<3)g=false})}
+  else if(s.type==="text"){g=!s.req||(data[s.id]||"").trim().length>0}
   else{var names=s.type==="groups"?s.groups.map(function(x){return x.id}):[s.id];names.forEach(function(n){if(!(data[n]&&data[n].length))g=false})}
   $("next").disabled=!g}
 document.addEventListener("click",function(e){
@@ -139,20 +100,22 @@ document.addEventListener("click",function(e){
   if(o){var g=o.parentNode,n=g.dataset.name,v=o.dataset.v,a=data[n]||[];
     if(g.dataset.multi==="1"){a=a.indexOf(v)>-1?a.filter(function(x){return x!==v}):a.concat(v)}else a=[v];
     data[n]=a;g.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("on",a.indexOf(b.dataset.v)>-1)});ok();
-    var s=SURVEY.steps[cur];if(s.type==="single"&&cur<N-1)setTimeout(function(){cur++;render()},220);return}
+    var s=V()[cur];if(s.type==="single"&&cur<V().length-1)setTimeout(function(){cur++;render()},220);return}
 });
 document.addEventListener("input",function(e){var n=e.target.name;if(n){data[n]=e.target.value;ok()}});
 $("back").onclick=function(){if(cur>0){cur--;render()}};
 $("lang").onclick=function(){L=L==="ar"?"en":"ar";try{localStorage.setItem("elite-lang",L)}catch(e){}render()};
-$("next").onclick=function(){if(cur<N-1){cur++;render();return}send()};
+$("next").onclick=function(){if(cur<V().length-1){cur++;render();return}send()};
 function send(){var b=$("next");b.disabled=true;
-  var J=function(k){return (data[k]||[]).join(", ")||"-"},parts=[];
-  SURVEY.steps.forEach(function(st){
-    if(st.type==="single"||st.type==="multi")parts.push((st.short||st.q.en)+": "+J(st.id));
-    if(st.type==="groups")st.groups.forEach(function(g){parts.push((g.short||g.label.en)+": "+J(g.id))});});
+  var parts=[],svc=0,got=false;
+  vis().forEach(function(st){
+    if(st.type==="text")parts.push((st.short||st.q.en)+": "+((data[st.id]||"").trim()||"-"));
+    if(st.type==="single"||st.type==="multi"){var a=data[st.id]||[],vals=[];
+      (st.opts||[]).forEach(function(o){if(a.indexOf(K(o))>-1){vals.push(o.v);if(!got&&typeof o.svc==="number"){svc=o.svc;got=true}}});
+      parts.push((st.short||st.q.en)+": "+(vals.join(", ")||"-"))}});
   var msg=("[Website brief] "+parts.join(" | ")+(data.notes?" | Notes: "+data.notes:"")+" | Source: "+(EMBED?"landing":"brief page")).slice(0,1000);
   fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},keepalive:true,
-    body:JSON.stringify({p_name:(data.name||"").trim(),p_company:(data.company||"").trim(),p_email:(data.email||"").trim(),p_phone:(data.phone||"").trim(),p_message:msg,p_service:0,p_hp:data.hp||""})})
+    body:JSON.stringify({p_name:(data.name||"").trim(),p_company:(data.company||"").trim(),p_email:(data.email||"").trim(),p_phone:(data.phone||"").trim(),p_message:msg,p_service:svc,p_hp:data.hp||""})})
   .then(function(r){if(!r.ok)throw 0;$("card").innerHTML='<div class="done"><div class="ok">✓</div><h2>'+esc(t(SURVEY.thanks.title))+'</h2><p>'+esc(t(SURVEY.thanks.text))+'</p><a href="/">'+esc(t(SURVEY.thanks.link))+'</a></div>'})
   .catch(function(){b.disabled=false;alert(t(SURVEY.errorMsg))})}
 function flat(c){var o=[];(c.steps||[]).forEach(function(s){if(s.type==="groups"){(s.groups||[]).forEach(function(g){o.push({id:g.id,type:"single",short:g.short||"",q:g.label,s:{en:"",ar:""},opts:g.opts.map(function(x){return{v:x.v,en:x.en,ar:x.ar,sEn:x.sEn||"",sAr:x.sAr||""}})})})}else o.push(s)});c.steps=o;return c}
