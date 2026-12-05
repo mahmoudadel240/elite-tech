@@ -17,7 +17,6 @@ html[dir=rtl] body{font-family:Tajawal,Manrope,system-ui,sans-serif}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:960px;width:100%;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px}.logo img{width:30px;height:30px}
 .lang{background:none;border:1px solid var(--bd);color:#fff;border-radius:99px;height:36px;padding:0 16px;font:700 12px inherit;font-family:inherit;cursor:pointer}
-.lang:hover{border-color:#fff}
 main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:24px 20px 60px}
 .hd{text-align:center;margin-bottom:30px}.hd h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
 .hd p{color:var(--mu);font-size:14px;line-height:1.7;margin:12px auto 0;max-width:440px}
@@ -30,7 +29,7 @@ main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:24px 20px 60px}
 .opt{position:relative;text-align:start;display:flex;flex-direction:column;gap:4px;padding:16px 46px 16px 18px;border:1px solid var(--bd);border-radius:14px;background:#0c0c0c;color:#fff;font-family:inherit;cursor:pointer;transition:.2s}
 html[dir=rtl] .opt{padding:16px 18px 16px 46px}
 .opt b{font-size:14px;font-weight:800}.opt small{font-size:12px;color:var(--mu);line-height:1.45}
-.opt:hover{border-color:#fff;transform:translateY(-1px)}
+@media (hover:hover) and (pointer:fine){.opt:hover{border-color:#fff;transform:translateY(-1px)}.lang:hover{border-color:#fff}}.opt{-webkit-tap-highlight-color:transparent}
 .opt i{position:absolute;top:14px;inset-inline-end:14px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd)}
 .opt.on{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}.opt.on i{background:var(--ac);border-color:var(--ac);box-shadow:inset 0 0 0 4px #0c0c0c}
 .opt.multi i{border-radius:6px}.opt.multi.on i{box-shadow:none}.opt.multi.on i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #0c0c0c;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
