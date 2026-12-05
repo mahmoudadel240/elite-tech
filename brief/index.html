@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -63,7 +63,7 @@ var SURVEY = {"title": {"en": "Tell us what to build.", "ar": "قولنا نبن
 /* ===================== لا تعدّل تحت هذا الخط إلا لو محتاج ===================== */
 var ENDPOINT="https://aaqlaefdekoyzsyvcfzt.supabase.co/rest/v1/rpc/capture_lead",KEY="sb_publishable_YXGaSN_e6NqY42FwoiQYlg_DIxaK0pL";
 var Q=new URLSearchParams(location.search),EMBED=Q.get("embed")==="1";
-var L=(Q.get("lang")||(function(){try{return EMBED?parent.document.documentElement.lang:localStorage.getItem("elite-lang")}catch(e){return ""}})()||"en")==="ar"?"ar":"en",cur=0,data={},N=SURVEY.steps.length;
+var L=(Q.get("lang")||(function(){try{return EMBED?parent.document.documentElement.lang:localStorage.getItem("elite-lang")}catch(e){return ""}})()||"ar")==="en"?"en":"ar",cur=0,data={},N=SURVEY.steps.length;
 if(EMBED){document.documentElement.classList.add("embed")}
 var $=function(i){return document.getElementById(i)};
 function t(o){return o[L]}
