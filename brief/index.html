@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--card:#111;--bd:rgba(255,255,255,.1);--tx:#fff;--mu:#9a9a9a;--ac:oklch(66% .17 35);--acs:oklch(66% .17 35/.16)}
+:root{--bg:#0a0a0a;--card:#111;--bd:rgba(255,255,255,.1);--tx:#fff;--mu:#9a9a9a;--ac:#e8664a;--acs:rgba(232,102,74,.16)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font-family:Manrope,Tajawal,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;
  background-image:radial-gradient(900px 500px at 50% -10%,oklch(66% .17 35/.18),transparent 70%)}
@@ -45,6 +45,7 @@ html[dir=rtl] .opt{padding:16px 18px 16px 46px}
 html.embed body{background:transparent;min-height:0}html.embed header,html.embed .hd{display:none}html.embed main{padding:0;max-width:none}html.embed .card{box-shadow:none}
 .hp{position:absolute;left:-9999px;opacity:0}
 @media(max-width:640px){.card{padding:22px}.opts,.grid{grid-template-columns:1fr}header{padding:16px 18px}}
+@supports (color:oklch(0% 0 0)){:root{--ac:oklch(66% .17 35);--acs:oklch(66% .17 35/.16)}}
 </style>
 </head>
 <body>
@@ -53,7 +54,7 @@ html.embed body{background:transparent;min-height:0}html.embed header,html.embed
  <div class="hd"><h1 id="h1"></h1><p id="hp"></p></div>
  <div class="card" id="card">
   <div class="top"><span id="tl"></span><span class="n" id="cnt"></span></div><div class="bar"><i id="bar"></i></div>
-  <div id="body"></div>
+  <div id="body"><div class="step"><h2>…</h2></div></div><noscript><p style="padding:24px;text-align:center">Please enable JavaScript to fill this form. / فعّل الجافاسكربت لتعبئة النموذج.</p></noscript>
   <div class="nav"><button class="btn" id="back" type="button" hidden></button><button class="btn pri" id="next" type="button" disabled></button></div>
  </div>
 </main>
@@ -122,12 +123,17 @@ function flat(c){var o=[];(c.steps||[]).forEach(function(s){if(s.type==="groups"
 function validCfg(c){return c&&c.steps&&c.steps.length&&c.title&&c.buttons&&c.thanks}
 function boot(){flat(SURVEY);N=SURVEY.steps.length;render();
   if(EMBED){var send=function(){try{parent.postMessage({eliteBriefH:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}};
-    new ResizeObserver(send).observe(document.body);send();
+    try{new ResizeObserver(send).observe(document.body)}catch(e){setInterval(send,500)}send();
     setInterval(function(){try{var pl=parent.document.documentElement.lang==="ar"?"ar":"en";if(pl!==L){L=pl;render()}}catch(e){}},600)}}
-var done0=false,go=function(){if(done0)return;done0=true;boot()};
-setTimeout(go,2500);
-fetch(ENDPOINT.replace("/rpc/capture_lead","/survey_config?id=eq.1&select=config"),{headers:{apikey:KEY}}).then(function(r){return r.json()}).then(function(rows){
-  if(!done0&&rows&&rows[0]&&validCfg(rows[0].config))SURVEY=flat(rows[0].config)}).catch(function(){}).then(go);
+var DEFAULT_SURVEY=SURVEY;
+function failMsg(){var b=$("body");if(b)b.innerHTML='<div class="step"><h2>'+(L==="ar"?"حصلت مشكلة في التحميل":"Something went wrong loading the form")+'</h2><p><a href="">'+(L==="ar"?"جرب تاني":"Try again")+'</a></p></div>'}
+try{boot()}catch(e){failMsg()}
+function applyRemote(c){
+  if(!validCfg(c)||cur!==0||Object.keys(data).length)return;
+  var prev=SURVEY;
+  try{SURVEY=flat(c);render()}catch(e){SURVEY=prev;try{render()}catch(e2){failMsg()}}}
+try{fetch(ENDPOINT.replace("/rpc/capture_lead","/survey_config?id=eq.1&select=config"),{headers:{apikey:KEY}}).then(function(r){return r.json()}).then(function(rows){
+  if(rows&&rows[0])applyRemote(rows[0].config)}).catch(function(){})}catch(e){}
 </script>
 </body>
 </html>
