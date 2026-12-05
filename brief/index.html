@@ -155,15 +155,16 @@ function send(){var b=$("next");b.disabled=true;
     body:JSON.stringify({p_name:(data.name||"").trim(),p_company:(data.company||"").trim(),p_email:(data.email||"").trim(),p_phone:(data.phone||"").trim(),p_message:msg,p_service:0,p_hp:data.hp||""})})
   .then(function(r){if(!r.ok)throw 0;$("card").innerHTML='<div class="done"><div class="ok">✓</div><h2>'+esc(t(SURVEY.thanks.title))+'</h2><p>'+esc(t(SURVEY.thanks.text))+'</p><a href="/">'+esc(t(SURVEY.thanks.link))+'</a></div>'})
   .catch(function(){b.disabled=false;alert(t(SURVEY.errorMsg))})}
+function flat(c){var o=[];(c.steps||[]).forEach(function(s){if(s.type==="groups"){(s.groups||[]).forEach(function(g){o.push({id:g.id,type:"single",short:g.short||"",q:g.label,s:{en:"",ar:""},opts:g.opts.map(function(x){return{v:x.v,en:x.en,ar:x.ar,sEn:x.sEn||"",sAr:x.sAr||""}})})})}else o.push(s)});c.steps=o;return c}
 function validCfg(c){return c&&c.steps&&c.steps.length&&c.title&&c.buttons&&c.thanks}
-function boot(){N=SURVEY.steps.length;render();
+function boot(){flat(SURVEY);N=SURVEY.steps.length;render();
   if(EMBED){var send=function(){try{parent.postMessage({eliteBriefH:Math.ceil(document.body.getBoundingClientRect().height)},"*")}catch(e){}};
     new ResizeObserver(send).observe(document.body);send();
     setInterval(function(){try{var pl=parent.document.documentElement.lang==="ar"?"ar":"en";if(pl!==L){L=pl;render()}}catch(e){}},600)}}
 var done0=false,go=function(){if(done0)return;done0=true;boot()};
 setTimeout(go,2500);
 fetch(ENDPOINT.replace("/rpc/capture_lead","/survey_config?id=eq.1&select=config"),{headers:{apikey:KEY}}).then(function(r){return r.json()}).then(function(rows){
-  if(!done0&&rows&&rows[0]&&validCfg(rows[0].config))SURVEY=rows[0].config}).catch(function(){}).then(go);
+  if(!done0&&rows&&rows[0]&&validCfg(rows[0].config))SURVEY=flat(rows[0].config)}).catch(function(){}).then(go);
 </script>
 </body>
 </html>
